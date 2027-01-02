@@ -7,11 +7,11 @@ import time
 from PIL import Image
 
 #import model iris
-with open('generate_iris.pkl', 'rb') as file:
+with open('model/generate_iris.pkl', 'rb') as file:
     loaded_model_iris = pickle.load(file)
 
 #import model heart_disease
-with open('model.pkl', 'rb') as file:
+with open('model/model.pkl', 'rb') as file:
     loaded_model_heart = pickle.load(file)
 
 #set page config 
@@ -38,7 +38,7 @@ def iris():
     This app predict **Iris Species**
     Data Obtained from the [iris dataset](https://www.kaggle.com/datasets/arshid/iris-flower-dataset)
     """)
-    st.image("iris.JPG", width=500)
+    st.image('image/iris.JPG', width=500)
 
     #Input features
     sepal_length = st.sidebar.number_input('Sepal Length (cm)', min_value=0.0, max_value=10.0, value=5.0)
@@ -69,7 +69,7 @@ def heart():
     This app predict **Heart Disease**
     Data Obtained from the [Heart Disease](facebook.com)
     """)
-    st.image("heart-disease.jpg", width=500)
+    st.image('image/heart-disease.jpg', width=500)
     cp = st.sidebar.selectbox('Chest Pain Type', ['Typical Angina', 'Atypical Angina', 'Non-anginal Pain', 'Asymptomatic'])
     if cp == 'Typical Angina' :
       cp = 1
