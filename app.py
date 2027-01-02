@@ -7,12 +7,10 @@ import time
 from PIL import Image
 
 #import model iris
-with open('model/generate_iris.pkl', 'rb') as file:
-    loaded_model_iris = pickle.load(file)
+loaded_model_iris = pickle.load(open('model/generate_iris.pkl', 'rb'))
 
 #import model heart_disease
-with open('model/model.pkl', 'rb') as file:
-    loaded_model_heart = pickle.load(file)
+loaded_model_heart = pickle.load(open('model/model.pkl', 'rb'))
 
 #set page config 
 st.set_page_config(page_title="Machine Learning", page_icon=":guardsman:", layout="wide")
